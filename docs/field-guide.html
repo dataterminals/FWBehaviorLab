@@ -1,0 +1,361 @@
+<style>
+  :root{
+    /* light (base) — parchment + navy ink + your card gold */
+    --bg:#E7E1D3; --surface:#F4F0E6; --surface-2:#EBE5D6; --raise:#FBF8F0;
+    --border:#D6CDB8; --border-strong:#C3B79C;
+    --ink:#232C37; --ink-soft:#4C5865; --ink-mute:#7E8896;
+    --gold:#9A6E24; --gold-bright:#B4873C; --gold-line:#CBB07A;
+    --easy:#2E7A54; --medium:#96661C; --hard:#A2453A; --verified:#2E7A54;
+    --easy-bg:#DCE9DF; --medium-bg:#EFE3CB; --hard-bg:#EFDAD4; --ver-bg:#D6E7DB;
+    --mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+    --body:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --display:"Arial Black","Segoe UI",Impact,system-ui,sans-serif;
+    --shadow:0 1px 2px rgba(20,26,35,.06),0 6px 20px rgba(20,26,35,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#141A22; --surface:#1E2632; --surface-2:#232D3B; --raise:#27313F;
+      --border:#33404F; --border-strong:#43526200;
+      --border-strong:#455467;
+      --ink:#E9E3D5; --ink-soft:#AEB9C5; --ink-mute:#76828F;
+      --gold:#CFA658; --gold-bright:#E0BE79; --gold-line:#5b4a2c;
+      --easy:#7CC29A; --medium:#DBAA5C; --hard:#D68272; --verified:#7CC29A;
+      --easy-bg:#1c3128; --medium-bg:#33291680; --hard-bg:#361f1b; --ver-bg:#1c3128;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#141A22; --surface:#1E2632; --surface-2:#232D3B; --raise:#27313F;
+    --border:#33404F; --border-strong:#455467;
+    --ink:#E9E3D5; --ink-soft:#AEB9C5; --ink-mute:#76828F;
+    --gold:#CFA658; --gold-bright:#E0BE79; --gold-line:#5b4a2c;
+    --easy:#7CC29A; --medium:#DBAA5C; --hard:#D68272; --verified:#7CC29A;
+    --easy-bg:#1c3128; --medium-bg:#33291680; --hard-bg:#361f1b; --ver-bg:#1c3128;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --bg:#E7E1D3; --surface:#F4F0E6; --surface-2:#EBE5D6; --raise:#FBF8F0;
+    --border:#D6CDB8; --border-strong:#C3B79C;
+    --ink:#232C37; --ink-soft:#4C5865; --ink-mute:#7E8896;
+    --gold:#9A6E24; --gold-bright:#B4873C; --gold-line:#CBB07A;
+    --easy:#2E7A54; --medium:#96661C; --hard:#A2453A; --verified:#2E7A54;
+    --easy-bg:#DCE9DF; --medium-bg:#EFE3CB; --hard-bg:#EFDAD4; --ver-bg:#D6E7DB;
+    --shadow:0 1px 2px rgba(20,26,35,.06),0 6px 20px rgba(20,26,35,.06);
+  }
+
+  *{box-sizing:border-box}
+  .wrap{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;
+    font-size:16px;-webkit-font-smoothing:antialiased;padding:0 20px 100px}
+  .col{max-width:940px;margin:0 auto}
+  .prose{max-width:68ch}
+  a{color:var(--gold);text-underline-offset:3px}
+  h1,h2,h3{text-wrap:balance;line-height:1.12}
+  code,.mono{font-family:var(--mono);font-size:.87em}
+  .wrap ::selection{background:var(--gold-bright);color:#141A22}
+
+  /* ---- masthead ---- */
+  .top{border-bottom:2px solid var(--gold-line);padding:64px 0 30px;margin-bottom:8px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";height:1px;width:34px;background:var(--gold-line)}
+  h1{font-family:var(--display);font-weight:900;letter-spacing:-.01em;
+    font-size:clamp(34px,6.4vw,60px);margin:0;text-transform:uppercase}
+  h1 .thin{display:block;color:var(--ink-soft);font-family:var(--body);font-weight:600;
+    text-transform:none;letter-spacing:0;font-size:clamp(17px,2.4vw,23px);margin-top:14px;max-width:30ch}
+  .readout{display:flex;flex-wrap:wrap;gap:0;margin-top:34px;border:1px solid var(--border);
+    border-radius:10px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+  .stat{flex:1 1 130px;padding:16px 18px;border-right:1px solid var(--border)}
+  .stat:last-child{border-right:0}
+  .stat b{font-family:var(--mono);font-weight:700;font-size:22px;color:var(--ink);
+    display:block;font-variant-numeric:tabular-nums}
+  .stat span{font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute)}
+
+  /* ---- section scaffolding ---- */
+  section{padding-top:52px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 6px}
+  h2{font-family:var(--display);font-weight:900;text-transform:uppercase;letter-spacing:-.005em;
+    font-size:clamp(22px,3.4vw,30px);margin:0 0 18px}
+  h3{font-size:19px;font-weight:700;margin:0 0 8px}
+  p{margin:0 0 16px}
+  .lead{font-size:18.5px;color:var(--ink);max-width:64ch}
+  strong{color:var(--ink);font-weight:700}
+  .k{font-family:var(--mono);background:var(--surface-2);border:1px solid var(--border);
+    border-radius:4px;padding:.06em .38em;font-size:.82em;color:var(--ink);white-space:nowrap}
+
+  /* ---- vectors ---- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .vcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:22px 22px 8px;box-shadow:var(--shadow)}
+  .vcard.b{border-top:3px solid var(--gold-bright)}
+  .vcard.r{border-top:3px solid var(--hard)}
+  .vcard h3{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .vcard .big{font-family:var(--display);text-transform:uppercase;font-size:19px;color:var(--ink);
+    margin:.4em 0 .5em;letter-spacing:-.01em}
+  .vcard ul{margin:0 0 14px;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+  .vcard li{margin:.28em 0}
+
+  /* ---- layer grid ---- */
+  .layers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .layer{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    padding:18px 20px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;gap:9px}
+  .layer .num{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:12px;
+    color:var(--ink-mute);font-variant-numeric:tabular-nums}
+  .layer h3{margin:0;padding-right:26px;font-size:16.5px}
+  .layer .cls{font-family:var(--mono);font-size:12px;color:var(--gold);word-break:break-word}
+  .layer p{margin:0;font-size:13.8px;color:var(--ink-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+  .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 8px;border-radius:20px;border:1px solid transparent;font-weight:600;white-space:nowrap}
+  .chip.static{color:var(--gold);border-color:var(--gold-line);background:transparent}
+  .chip.runtime{color:var(--ink-soft);border-color:var(--border-strong)}
+  .easy{color:var(--easy);background:var(--easy-bg);border-color:transparent}
+  .medium{color:var(--medium);background:var(--medium-bg);border-color:transparent}
+  .hard{color:var(--hard);background:var(--hard-bg);border-color:transparent}
+
+  /* ---- ranked table ---- */
+  .scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;min-width:640px;background:var(--surface);font-size:14px}
+  thead th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink-mute);padding:12px 14px;border-bottom:1px solid var(--border-strong);background:var(--surface-2)}
+  tbody td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--surface-2)}
+  td .name{font-weight:700;color:var(--ink)}
+  td.n{font-family:var(--mono);color:var(--ink-mute);font-variant-numeric:tabular-nums;width:34px}
+  .pill{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;
+    padding:2px 7px;border-radius:20px;font-weight:600;white-space:nowrap;display:inline-block}
+  .pill.static{color:var(--gold);border:1px solid var(--gold-line)}
+  .pill.runtime{color:var(--ink-soft);border:1px solid var(--border-strong)}
+  .pill.both{color:var(--gold);border:1px solid var(--gold-line);background:var(--medium-bg)}
+  .done{font-family:var(--mono);font-size:10.5px;color:var(--verified);font-weight:700;letter-spacing:.04em}
+
+  /* ---- poc / code ---- */
+  .poc{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+    overflow:hidden;box-shadow:var(--shadow)}
+  .panel .hd{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;
+    align-items:center;justify-content:space-between;gap:10px}
+  .panel .hd h3{margin:0;font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+  .panel .bd{padding:16px 20px}
+  .panel .bd p{font-size:14px;color:var(--ink-soft);margin:0 0 12px}
+  pre{margin:0;background:var(--raise);border:1px solid var(--border);border-radius:8px;
+    padding:14px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.55;color:var(--ink)}
+  pre .c{color:var(--ink-mute)}
+  pre .g{color:var(--gold)}
+
+  /* ---- caveats / frontiers ---- */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note{border:1px solid var(--border);border-left:3px solid var(--hard);border-radius:8px;
+    padding:14px 16px;background:var(--surface);font-size:14px;color:var(--ink-soft)}
+  .note.info{border-left-color:var(--gold-bright)}
+  .note b{color:var(--ink)}
+  ul.plain{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  ul.plain li{padding-left:20px;position:relative;color:var(--ink-soft);font-size:14.5px}
+  ul.plain li::before{content:"›";position:absolute;left:2px;color:var(--gold);font-weight:700}
+
+  .foot{margin-top:56px;padding:24px 0 0;border-top:1px solid var(--border);
+    color:var(--ink-mute);font-size:13px;font-family:var(--mono)}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:3px}
+
+  @media (max-width:720px){
+    .duo,.layers,.poc,.notes{grid-template-columns:1fr}
+    .top{padding-top:44px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .fade{opacity:0;transform:translateY(10px);animation:rise .6s cubic-bezier(.2,.7,.3,1) forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+
+<div class="wrap">
+<div class="col">
+
+  <header class="top">
+    <p class="eyebrow">FWBehaviorLab · datamine teardown</p>
+    <h1>NPC&nbsp;Behavior<br>Teardown
+      <span class="thin">How enemy AI is wired in <em>The Forever Winter</em>, and exactly which of it a mod can change.</span>
+    </h1>
+    <div class="readout fade">
+      <div class="stat"><b>76,591</b><span>assets mounted</span></div>
+      <div class="stat"><b>104</b><span>behavior trees</span></div>
+      <div class="stat"><b>358</b><span>AI abilities</span></div>
+      <div class="stat"><b>6</b><span>sense types</span></div>
+      <div class="stat"><b>2</b><span>PoCs built · 1 verified</span></div>
+    </div>
+  </header>
+
+  <section class="prose" id="answer" style="padding-top:40px">
+    <p class="kicker">The short version</p>
+    <p class="lead">The Forever Winter runs a <strong>standard, complete UE5 AI stack</strong> — AIController → Behavior&nbsp;Tree/Blackboard + EQS, GAS abilities, custom perception data assets, a faction “Tug&nbsp;of&nbsp;War.” The important thing for a modder: it is unusually <strong>data-forward</strong>.</p>
+    <p>Perception, the per-unit wiring hub, target selection, ability grants, the faction economy, and encounter rosters all live in <strong>editable data</strong> — reachable with the same static-pak pipeline the stat mods already use. Only <strong>decision/execution logic</strong> (ability effects, spawn logic, awareness math, morale) is compiled bytecode, and that needs <strong>UE4SS Lua at runtime</strong>. Two vectors, and most behavior sits on the easy one.</p>
+  </section>
+
+  <section id="vectors">
+    <p class="kicker">Two ways in</p>
+    <h2>Static pak vs. runtime Lua</h2>
+    <div class="duo">
+      <div class="vcard b">
+        <h3>◆ Vector A — Static pak</h3>
+        <div class="big">Edit the data, ship a pak</div>
+        <ul>
+          <li><strong>Tool:</strong> <span class="k">retoc</span> + UAssetAPI / binary float patch</li>
+          <li><strong>Ships as:</strong> a normal Nexus pak — no UE4SS at the player’s end</li>
+          <li><strong>Reaches:</strong> any <strong>data</strong> property (the bulk of the stack)</li>
+          <li><strong>Cost:</strong> whole-asset override — rebase on the current cook each patch</li>
+        </ul>
+      </div>
+      <div class="vcard r">
+        <h3>◆ Vector B — UE4SS Lua</h3>
+        <div class="big">Hook &amp; mutate at runtime</div>
+        <ul>
+          <li><strong>Tool:</strong> <span class="k">RegisterHook</span>, <span class="k">FindAllOf</span>, console <span class="k">set</span></li>
+          <li><strong>Ships as:</strong> requires the player to run RE-UE4SS via MO2</li>
+          <li><strong>Reaches:</strong> <strong>bytecode</strong> logic + live tuning + prototyping</li>
+          <li><strong>Cost:</strong> can break on game UFunction/class renames</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <p class="kicker">The map</p>
+    <h2>The AI stack, layer by layer</h2>
+    <div class="layers">
+      <div class="layer">
+        <span class="num">01</span>
+        <h3>Pawn hub</h3>
+        <div class="cls">FWAIPawnDefinition · AIDEF_&lt;Unit&gt;</div>
+        <p>One data asset wires each unit: <span class="k">GoalBehaviors</span> maps every goal (Idle/Investigate/<b>Fight</b>/SquadPatrol/GoHome/Defend) → a Behavior Tree + a <span class="k">bUseBehavior</span> toggle, plus the ability set, tags, and <span class="k">DamageToStagger</span>&nbsp;180.</p>
+        <div class="chips"><span class="chip static">static</span><span class="chip easy">easy</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">02</span>
+        <h3>Perception</h3>
+        <div class="cls">FWAISensorDefinition_{Vision,Hearing,ESP,…}</div>
+        <p>Six senses as data assets. Vision: <span class="k">FarVisionRange 4000</span>, Near 1400, VeryNear 850. Bound via <span class="k">FWAISenseComponent.InputSensorDefinitions</span> on <span class="k">BP_AI_CharacterBase</span> — editing <span class="k">_Default</span> fans out to all units.</p>
+        <div class="chips"><span class="chip static">static</span><span class="chip easy">easy</span><span class="chip medium">binding: medium</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">03</span>
+        <h3>Target &amp; threat</h3>
+        <div class="cls">AIDEF_TargetEvaluator_* / ThreatEvaluator_*</div>
+        <p>Who the NPC shoots — pure scalars/bools. <span class="k">TargetScoringWeights.Player 0.0</span>, <span class="k">OuterTargetingDistance 5000</span>, and on the deadly sniper: <span class="k">bIgnorePlayerPostScore: true</span>.</p>
+        <div class="chips"><span class="chip static">static</span><span class="chip easy">easy</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">04</span>
+        <h3>Abilities (GAS)</h3>
+        <div class="cls">DD_AI_AbilitySet_* · GA_AI_*</div>
+        <p><span class="k">DD_</span> grant-lists are data (add/remove abilities = easy). The <span class="k">GA_AI_*</span> effects are Kismet bytecode → runtime only. <span class="k">DD_AI_AbilitySet_Tank_Default</span> grants only <span class="k">GA_Dead</span> — a ready de-fang set.</p>
+        <div class="chips"><span class="chip static">grants: static</span><span class="chip runtime">logic: runtime</span><span class="chip medium">medium</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">05</span>
+        <h3>Behavior Trees / EQS</h3>
+        <div class="cls">BT_*_Fight · EQS_* · BTDecorator_*</div>
+        <p>Node-instance scalars are overridable (<span class="k">LowHealthPercentage 0.6</span>, back-off radii, facing dot). The decision logic stays Kismet. UAssetAPI round-trip on cooked BTs is unverified — test first.</p>
+        <div class="chips"><span class="chip static">static</span><span class="chip medium">medium</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">06</span>
+        <h3>Factions — Tug of War</h3>
+        <div class="cls">DT_FactionDamageToFactionScore · BP_TugOfWar</div>
+        <p>Map economy = clean DataTables (damaging Scav = <span class="k">−100</span> rep, WaterThief <span class="k">+2.88</span>). The raw who-hates-whom matrix wasn’t found as data — likely bytecode.</p>
+        <div class="chips"><span class="chip static">tables: static</span><span class="chip easy">easy</span><span class="chip hard">hostility: hard</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">07</span>
+        <h3>Spawning &amp; Hunter-Killers</h3>
+        <div class="cls">BP_SpawnController_* · DT_ScenarioEncounters_NPCs</div>
+        <p>HK triggers live in the CDO: <span class="k">OverallDamageCount 55000</span>, <span class="k">OpenContainerCount 30</span>. The roster is a clean table (<span class="k">NpcSpawnTableRow</span>); spawn logic is bytecode.</p>
+        <div class="chips"><span class="chip static">data</span><span class="chip runtime">logic: runtime</span><span class="chip medium">medium</span></div>
+      </div>
+      <div class="layer">
+        <span class="num">08</span>
+        <h3>Runtime — UE4SS Lua</h3>
+        <div class="cls">ConsoleCommandsMod · RegisterHook · FindAllOf</div>
+        <p>Already installed. <span class="k">set &lt;class&gt; &lt;field&gt; &lt;val&gt;</span> runs ImportText over every loaded instance — live tuning, zero code. Hooks cover everything data can’t.</p>
+        <div class="chips"><span class="chip runtime">runtime</span><span class="chip easy">easy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranked">
+    <p class="kicker">Where to spend effort</p>
+    <h2>Ranked mod avenues</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th class="n">#</th><th>Mod</th><th>Vector</th><th>Diff.</th><th>The edit</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td><span class="name">Live console bench</span> <span class="chip static" style="opacity:.75">do first</span></td><td><span class="pill runtime">runtime</span></td><td><span class="pill" style="color:var(--easy)">trivial</span></td><td><span class="mono">set FWAISensorDefinition_Vision FarVisionRange 1000</span></td></tr>
+          <tr><td class="n">2</td><td><span class="name">Kill ESP wallhack</span> <span class="done">✓ BUILT · VERIFIED</span></td><td><span class="pill static">static</span></td><td><span class="pill" style="color:var(--easy)">trivial</span></td><td>turret/HK ESP <span class="mono">RadiusMultiplier 10000→1</span></td></tr>
+          <tr><td class="n">3</td><td><span class="name">Neuter Hunter-Killers</span></td><td><span class="pill both">both</span></td><td><span class="pill" style="color:var(--easy)">easy</span></td><td>HK CDO <span class="mono">OverallDamageCount 55000→2e9</span></td></tr>
+          <tr><td class="n">4</td><td><span class="name">Blind / deafen / stealth</span> <span class="done">✓ BUILT (runtime)</span></td><td><span class="pill both">both</span></td><td><span class="pill" style="color:var(--easy)">easy</span></td><td>Vision/Hearing ranges ↓ (per-unit = scoped)</td></tr>
+          <tr><td class="n">5</td><td><span class="name">Glass-jaw + disable Fight</span></td><td><span class="pill static">static</span></td><td><span class="pill" style="color:var(--easy)">easy</span></td><td><span class="mono">DamageToStagger 180→10</span>; <span class="mono">bUseBehavior=false</span></td></tr>
+          <tr><td class="n">6</td><td><span class="name">Target-selection tweaks</span></td><td><span class="pill static">static</span></td><td><span class="pill" style="color:var(--easy)">easy</span></td><td>evaluator <span class="mono">Player</span> weight / <span class="mono">bIgnorePlayerPostScore</span></td></tr>
+          <tr><td class="n">7</td><td><span class="name">Encounter roster / difficulty</span></td><td><span class="pill static">static</span></td><td><span class="pill" style="color:var(--easy)">easy</span></td><td><span class="mono">DT_ScenarioEncounters_NPCs</span>, faction def</td></tr>
+          <tr><td class="n">8</td><td><span class="name">True-pacifist units</span></td><td><span class="pill static">static</span></td><td><span class="pill" style="color:var(--medium)">medium</span></td><td>#5 + swap <span class="mono">AbilitySetDefinition</span> → Tank set</td></tr>
+          <tr><td class="n">9</td><td><span class="name">Ability / spawn / awareness logic</span></td><td><span class="pill runtime">runtime</span></td><td><span class="pill" style="color:var(--hard)">hard</span></td><td><span class="mono">RegisterHook</span> the GA / controller UFunction</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="pocs">
+    <p class="kicker">Proof it works</p>
+    <h2>The two proof-of-concepts</h2>
+    <div class="poc">
+      <div class="panel">
+        <div class="hd"><h3>NoESPWallhack — static</h3><span class="done">✓ VERIFIED</span></div>
+        <div class="bd">
+          <p>Extract the two “cheat ESP” sensors from the current base, flip their 10000× detection multipliers to 1×, repack. Re-decoding the built pak over the base reads back <span class="k">1.0</span> — the override binds.</p>
+<pre><span class="c"># self-verifying float patch (aborts unless exactly 2 sites)</span>
+n = data.count(f32(<span class="g">10000.0</span>))          <span class="c"># == 2</span>
+data = data.replace(f32(10000.0), f32(<span class="g">1.0</span>))
+<span class="c"># retoc to-legacy → patch → to-zen → verify ✓</span></pre>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="hd"><h3>FWStealth — runtime</h3><span class="chip runtime">UE4SS Lua</span></div>
+        <div class="bd">
+          <p>On <span class="k">ClientRestart</span>, scale every loaded vision sensor’s ranges. Idempotent — remembers each object’s vanilla value so the re-apply never compounds.</p>
+<pre><span class="g">local</span> s = FindAllOf(<span class="g">"FWAISensorDefinition_Vision"</span>)
+<span class="g">for</span> _, v <span class="g">in</span> pairs(s) <span class="g">do</span>
+  v.FarVisionRange = vanilla[v] * <span class="g">0.25</span>
+<span class="g">end</span>
+<span class="c">-- or zero-code: set …_Vision FarVisionRange 1000</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="caveats">
+    <p class="kicker">Read before shipping</p>
+    <h2>Caveats</h2>
+    <div class="notes">
+      <div class="note"><b>Whole-asset override.</b> A pak replaces the entire asset with your snapshot, dropping anything a later patch adds. Every build script here re-extracts the current base, so they stay patch-safe.</div>
+      <div class="note"><b>UAssetAPI round-trip.</b> Byte-identical only proven for DataTables/DataAssets — unverified for cooked Behavior Trees &amp; BP-CDOs. No-op test before structural edits.</div>
+      <div class="note"><b>Only unique floats are patch-safe.</b> Duplicated scalars (WaitTime 3.0, ConeHalfAngle 1.0) need UAssetAPI export-indexed edits, not find/replace.</div>
+      <div class="note"><b>Grant ≠ activate.</b> An ability fires only if its trigger tag is emitted; nulling <span class="k">Fight</span> still leaves melee — true pacifism needs the ability strip too.</div>
+      <div class="note info"><b>DamageToStagger is a threshold, not HP.</b> Don’t conflate with boss health (bosses ~1e9 HP, killed by stun → 3 DetPacks).</div>
+      <div class="note info"><b>Scope your perception edits.</b> Editing a <span class="k">_Default</span> sensor hits every unit on the base set. Use per-unit sensor assets to blind one faction.</div>
+    </div>
+  </section>
+
+  <section id="frontiers">
+    <p class="kicker">Not yet cracked</p>
+    <h2>Open frontiers</h2>
+    <ul class="plain">
+      <li><b>Faction hostility matrix</b> — no clean who-attacks-whom table found; likely runtime.</li>
+      <li><b>Enemy accuracy / fire-rate</b> — <span class="k">BTTask_FireWeapon</span> reads a blackboard key; the seeding source isn’t traced yet.</li>
+      <li><b>Morale</b> — BTs <em>read</em> <span class="k">State.IsBroken / IsRetreating</span>; nothing found <em>writing</em> them → a “make enemies rout” mod is runtime-only.</li>
+      <li><b>SyncKill / stealth-execution</b> — <span class="k">FWAIGA_SyncKillVictim</span>, <span class="k">SyncKillMaxPlayerHealth 450</span> — noted, unexplored as a mod target.</li>
+    </ul>
+  </section>
+
+  <p class="foot">FWBehaviorLab · grounded in a CUE4Parse decode of the shipped 5.4.2 paks · the workflow: console-tune → freeze winners into a per-unit pak.</p>
+
+</div>
+</div>
